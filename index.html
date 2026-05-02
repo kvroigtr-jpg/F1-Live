@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1 LIVE — Timing &amp; Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-text">F1 <em>LIVE</em></span>
+    </div>
+
+    <div class="header-stats">
+      <div class="stat">
+        <span class="stat-label">CIRCUIT</span>
+        <select id="circuit-picker" class="stat-value pick"></select>
+      </div>
+      <div class="stat">
+        <span class="stat-label">SESSION</span>
+        <span id="session-state" class="stat-value flag flag-green">GREEN</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">FASTEST</span>
+        <span id="fastest-lap" class="stat-value mono">—:—.—</span>
+      </div>
+      <div class="stat sync">
+        <span class="stat-label">SYNC DELAY</span>
+        <input type="range" id="sync-slider" min="0" max="60" step="1" value="0">
+        <span id="sync-value" class="stat-value mono">+0s</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">LATENCY</span>
+        <span id="latency" class="stat-value mono">— ms</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="map-pane">
+      <canvas id="track-canvas"></canvas>
+      <div class="map-overlay">
+        <div class="map-title" id="map-circuit-name">—</div>
+        <div class="map-sub" id="map-circuit-sub">— m · — laps</div>
+      </div>
+    </section>
+
+    <section class="timing-pane">
+      <div class="timing-header">
+        <span>POS</span>
+        <span>NO</span>
+        <span class="t-driver">DRIVER</span>
+        <span>GAP</span>
+        <span>INT</span>
+        <span class="t-sec">S1</span>
+        <span class="t-sec">S2</span>
+        <span class="t-sec">S3</span>
+        <span class="t-last">LAST</span>
+        <span class="t-tyre">TYRE</span>
+      </div>
+      <div id="timing-body" class="timing-body"></div>
+    </section>
+
+    <section class="telemetry-pane">
+      <div class="tel-block">
+        <div class="tel-title">EVENT FEED</div>
+        <ul id="event-feed" class="event-feed"></ul>
+      </div>
+      <div class="tel-block">
+        <div class="tel-title">FOCUS</div>
+        <div id="focus-driver" class="focus">
+          <div class="focus-empty">Click a driver in the timing table</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="map.js"></script>
+  <script src="timing.js"></script>
+  <script src="ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
